@@ -88,7 +88,7 @@ for episode in range(episodes):
         if random.random() < exploration_prob:      # if statement handles random exploration
             chosen_action = random.randrange(len(actions))   
         else:
-            chosen_action = int(np.argmax(Q_table[current_state])) # Choose next action based on highest value.
+            chosen_action = int(np.argmax(Q_table[current_state])) # Choose action based on highest value.
 
         # Create next step
         next_state, reward, done = step(current_state, actions[chosen_action])
@@ -96,10 +96,16 @@ for episode in range(episodes):
         G += reward
 
         target = reward
+
+
         if not done:
+            # apply discount factor)
             target += discount_factor * np.max(Q_table[next_state])
 
+        # Save action value for current state 
         q_index = current_state + (chosen_action,)
+
+        # Stores assessment of action
         Q_table[q_index] += learning_rate * (target - Q_table[q_index])
 
         current_state = next_state
