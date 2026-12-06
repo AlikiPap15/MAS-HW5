@@ -151,6 +151,11 @@ for row in range(SIZE):
                 ha='center', va='center', fontsize=8
             )
 
+q_learning_returns = np.array(episode_returns).copy()
+results_dir = Path(__file__).resolve().parent / "results"
+results_dir.mkdir(exist_ok=True)
+np.save(results_dir / "q_learning_returns.npy", np.array(episode_returns))
+
 ax.set_xticks(range(SIZE), labels=range(1, SIZE + 1))
 ax.set_yticks(range(SIZE), labels=range(1, SIZE + 1))
 ax.set_xlabel('Column')
